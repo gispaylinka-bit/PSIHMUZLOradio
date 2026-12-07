@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#09090d">
+  <title>PSIHMUZLO</title>
+  <style>
+    :root {
+      --bg: #09090d;
+      --surface: #13131b;
+      --surface-light: #1c1c28;
+      --accent: #9d4edd;
+      --accent-glow: rgba(157, 78, 221, 0.45);
+      --neon-green: #00f5d4;
+      --vk-blue: #0077ff;
+      --text: #ffffff;
+      --muted: #8a8a9e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 80px;
+    }
+
+    /* Верхняя шапка */
+    .app-bar {
+      padding: 16px 20px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(9, 9, 13, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .app-logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--neon-green), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 42, 95, 0.15);
+      border: 1px solid rgba(255, 42, 95, 0.4);
+      color: #ff4d79;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #ff2a5f;
+      border-radius: 50%;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    /* Экраны */
+    .screen {
+      display: none;
+      padding: 18px;
+      flex: 1;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Вкладка 1: Радио */
+    .player-card {
+      background: linear-gradient(180deg, var(--surface-light) 0%, var(--surface) 100%);
+      border: 1px solid rgba(157, 78, 221, 0.3);
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+      margin-top: 6px;
+    }
+
+    .cover-art {
+      width: 155px;
+      height: 155px;
+      margin: 0 auto 18px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 30% 30%, #3a0ca3, #10002b);
+      border: 2px solid rgba(0, 245, 212, 0.35);
+      box-shadow: 0 0 30px var(--accent-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-art span {
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--neon-green);
+    }
+
+    .cover-art small {
+      color: #c77dff;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      margin-top: 4px;
+    }
+
+    .station-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .station-desc {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 20px;
+    }
+
+    .volnorez-box {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #15151e;
+      margin-bottom: 16px;
+    }
+
+    .quick-vk-btn {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      background: var(--vk-blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 13px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0, 119, 255, 0.35);
+    }
+
+    /* Вкладка 2: Треки */
+    .section-header {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .track-item {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .track-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+
+    .track-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .dl-btn {
+      text-decoration: none;
+      background: rgba(0, 245, 212, 0.12);
+      color: var(--neon-green);
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Вкладка 3: Игры */
+    .game-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .g-tab {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .g-tab.active {
+      background: rgba(157, 78, 221, 0.25);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .game-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .game-panel.active {
+      display: flex;
+    }
+
+    .game-top-bar {
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--neon-green);
+    }
+
+    .restart-btn {
+      background: var(--surface-light);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    canvas {
+      background: #0d0d14;
+      border: 2px solid rgba(157, 78, 221, 0.4);
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Сенсорный джойстик */
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 62px);
+      grid-template-rows: repeat(2, 52px);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pad-btn {
+      background: var(--surface-light);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 14px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .pad-btn:active {
+      background: var(--accent);
+      transform: scale(0.95);
+    }
+
+    /* Пасьянс Косынка */
+    .sol-board {
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .sol-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 6px;
+    }
+
+    .sol-foundations {
+      display: flex;
+      gap: 6px;
+    }
+
+    .card-slot {
+      width: 44px;
+      height: 62px;
+      border-radius: 7px;
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .playing-card {
+      width: 44px;
+      height: 62px;
+      border-radius: 7px;
+      background: #f4f4f8;
+      color: #111;
+      border: 1px solid #bbb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3px 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .playing-card.red { color: #d90429; }
+    .playing-card.back {
+      background: linear-gradient(135deg, #5a189a, #240046);
+      border: 1px solid var(--neon-green);
+      color: transparent;
+    }
+    .playing-card.selected {
+      outline: 2px solid var(--neon-green);
+      transform: translateY(-3px);
+    }
+
+    .sol-tableau {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      min-height: 240px;
+    }
+
+    .sol-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sol-col .playing-card {
+      margin-top: -42px;
+    }
+    .sol-col .playing-card:first-child {
+      margin-top: 0;
+    }
+
+    /* Нижняя панель навигации */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: #101017;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 8px 18px;
+    }
+
+    .nav-btn.active {
+      color: var(--neon-green);
+    }
+
+    .nav-icon {
+      font-size: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-bar">
+    <div class="app-logo">PSIHMUZLO</div>
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      <span>ON AIR</span>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 1: РАДИО -->
+  <div id="tab-radio" class="screen active">
+    <div class="player-card">
+      <div class="cover-art">
+        <span>PM</span>
+        <small>RADIO FM</small>
+      </div>
+      <div class="station-name">PSIHMUZLO FM</div>
